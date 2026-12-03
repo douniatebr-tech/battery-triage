@@ -1,0 +1,881 @@
+{
+ "table5": {
+  "q=0.0,r=1.0": {
+   "D1": {
+    "point": 0.5746236391797502,
+    "two-way by cost": 0.5239853796335835,
+    "screen then test": 0.7919094809324269,
+    "three-way (ours)": 0.26523234231773657,
+    "retest all": 1.0,
+    "untested: all to second life": 5.764616103725679,
+    "untested: recycle all": 3.55884597406858,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.15708747809208562,
+    "screen-then-test retest share": 0.7630377295290816
+   },
+   "D2": {
+    "point": 0.3903652451713149,
+    "two-way by cost": 0.3915545912244185,
+    "screen then test": 0.8224361566553181,
+    "three-way (ours)": 0.1983686290366438,
+    "retest all": 1.0,
+    "untested: all to second life": 4.497452470621881,
+    "untested: recycle all": 3.87563688234453,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.14763249853637744,
+    "screen-then-test retest share": 0.819334131180461
+   }
+  },
+  "q=0.5,r=0.5": {
+   "D1": {
+    "point": 1.0746236391797501,
+    "two-way by cost": 1.0239853796335834,
+    "screen then test": 0.9087335650307791,
+    "three-way (ours)": 0.6567663698135089,
+    "retest all": 1.0,
+    "untested: all to second life": 5.764616103725679,
+    "untested: recycle all": 3.55884597406858,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.20450499886076162,
+    "screen-then-test retest share": 0.7842432266971703
+   },
+   "D2": {
+    "point": 0.8903652451713149,
+    "two-way by cost": 0.8915545912244185,
+    "screen then test": 0.9197879503296894,
+    "three-way (ours)": 0.6260773091565948,
+    "retest all": 1.0,
+    "untested: all to second life": 4.497452470621881,
+    "untested: recycle all": 3.87563688234453,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.18880040064587297,
+    "screen-then-test retest share": 0.8385593453297243
+   }
+  },
+  "q=0.7,r=0.3": {
+   "D1": {
+    "point": 1.27462363917975,
+    "two-way by cost": 1.2239853796335836,
+    "screen then test": 0.9496211490200043,
+    "three-way (ours)": 0.8037922580074985,
+    "retest all": 1.0,
+    "untested: all to second life": 5.764616103725679,
+    "untested: recycle all": 3.55884597406858,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.231969171106063,
+    "screen-then-test retest share": 0.7966650230870216
+   },
+   "D2": {
+    "point": 1.0903652451713148,
+    "two-way by cost": 1.0915545912244184,
+    "screen then test": 0.955191027051998,
+    "three-way (ours)": 0.7885737227089553,
+    "retest all": 1.0,
+    "untested: all to second life": 4.497452470621881,
+    "untested: recycle all": 3.87563688234453,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.21559206270950468,
+    "screen-then-test retest share": 0.850636756839993
+   }
+  },
+  "q=0.5,r=1.0": {
+   "D1": {
+    "point": 1.0746236391797501,
+    "two-way by cost": 1.0239853796335834,
+    "screen then test": 1.291909480932427,
+    "three-way (ours)": 0.7652323423177365,
+    "retest all": 1.0,
+    "untested: all to second life": 5.764616103725679,
+    "untested: recycle all": 3.55884597406858,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.15708747809208562,
+    "screen-then-test retest share": 0.7630377295290816
+   },
+   "D2": {
+    "point": 0.8903652451713149,
+    "two-way by cost": 0.8915545912244185,
+    "screen then test": 1.322436156655318,
+    "three-way (ours)": 0.6983686290366437,
+    "retest all": 1.0,
+    "untested: all to second life": 4.497452470621881,
+    "untested: recycle all": 3.87563688234453,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.14763249853637744,
+    "screen-then-test retest share": 0.819334131180461
+   }
+  },
+  "q=0.7,r=1.0": {
+   "D1": {
+    "point": 1.27462363917975,
+    "two-way by cost": 1.2239853796335836,
+    "screen then test": 1.491909480932427,
+    "three-way (ours)": 0.9652323423177366,
+    "retest all": 1.0,
+    "untested: all to second life": 5.764616103725679,
+    "untested: recycle all": 3.55884597406858,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.15708747809208562,
+    "screen-then-test retest share": 0.7630377295290816
+   },
+   "D2": {
+    "point": 1.0903652451713148,
+    "two-way by cost": 1.0915545912244184,
+    "screen then test": 1.5224361566553182,
+    "three-way (ours)": 0.8983686290366439,
+    "retest all": 1.0,
+    "untested: all to second life": 4.497452470621881,
+    "untested: recycle all": 3.87563688234453,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.14763249853637744,
+    "screen-then-test retest share": 0.819334131180461
+   }
+  }
+ },
+ "grid": {
+  "q=0.0,r=1.0": {
+   "n_settings": 48,
+   "three_way_cheapest": 47,
+   "exceptions": [
+    {
+     "data": "D2",
+     "model": "gp",
+     "C_FN": 2,
+     "C_FP": 5,
+     "best_other": "point",
+     "gap": 0.00024
+    }
+   ],
+   "saving_vs_best_pct_where_cheapest": [
+    4.8411184064255375,
+    67.99578977144454
+   ],
+   "saving_vs_screen_pct": [
+    54.538482411500965,
+    87.24806502543512
+   ],
+   "saving_vs_retest_all_pct_gp": [
+    66.40785868036927,
+    89.20054041139545
+   ],
+   "retest_share": [
+    0.04863723156308423,
+    0.2617528190482559
+   ],
+   "retest_share_gp": [
+    0.04863723156308423,
+    0.21217497988168302
+   ],
+   "value_of_passport_gp": [
+    0.10775672667542478,
+    0.33592141319630725
+   ],
+   "untested_ever_cheapest": 0
+  },
+  "q=0.5,r=0.5": {
+   "n_settings": 48,
+   "three_way_cheapest": 48,
+   "exceptions": [],
+   "saving_vs_best_pct_where_cheapest": [
+    4.86803451340152,
+    31.67722277214562
+   ],
+   "saving_vs_screen_pct": [
+    17.428530223368355,
+    36.53275023667541
+   ],
+   "saving_vs_retest_all_pct_gp": [
+    29.938695860068997,
+    42.18290805366542
+   ],
+   "retest_share": [
+    0.10536220154759242,
+    0.30807495005397323
+   ],
+   "retest_share_gp": [
+    0.11729254224164021,
+    0.2488288039755497
+   ],
+   "value_of_passport_gp": [
+    0.5781709194633458,
+    0.70061304139931
+   ],
+   "untested_ever_cheapest": 0
+  },
+  "q=0.7,r=0.3": {
+   "n_settings": 48,
+   "three_way_cheapest": 48,
+   "exceptions": [],
+   "saving_vs_best_pct_where_cheapest": [
+    5.980723360436324,
+    18.708073029712747
+   ],
+   "saving_vs_screen_pct": [
+    5.980723360436324,
+    20.06068557598548
+   ],
+   "saving_vs_retest_all_pct_gp": [
+    14.606157951001997,
+    24.169133769811413
+   ],
+   "retest_share": [
+    0.13460331701837563,
+    0.3352713074988346
+   ],
+   "retest_share_gp": [
+    0.14904423487185975,
+    0.27765366393483415
+   ],
+   "value_of_passport_gp": [
+    0.7583086623018859,
+    0.85393842048998
+   ],
+   "untested_ever_cheapest": 0
+  },
+  "q=0.5,r=1.0": {
+   "n_settings": 48,
+   "three_way_cheapest": 47,
+   "exceptions": [
+    {
+     "data": "D2",
+     "model": "gp",
+     "C_FN": 2,
+     "C_FP": 5,
+     "best_other": "point",
+     "gap": 0.00024
+    }
+   ],
+   "saving_vs_best_pct_where_cheapest": [
+    1.1807543895454353,
+    25.932597094687292
+   ],
+   "saving_vs_screen_pct": [
+    33.85243502720267,
+    53.82093488348527
+   ],
+   "saving_vs_retest_all_pct_gp": [
+    16.40785868036928,
+    39.200540411395444
+   ],
+   "retest_share": [
+    0.04863723156308423,
+    0.2617528190482559
+   ],
+   "retest_share_gp": [
+    0.04863723156308423,
+    0.21217497988168302
+   ],
+   "value_of_passport_gp": [
+    0.6077567266754248,
+    0.8359214131963072
+   ],
+   "untested_ever_cheapest": 0
+  },
+  "q=0.7,r=1.0": {
+   "n_settings": 48,
+   "three_way_cheapest": 41,
+   "exceptions": [
+    {
+     "data": "D1",
+     "model": "gp",
+     "C_FN": 5,
+     "C_FP": 50,
+     "best_other": "retest all",
+     "gap": 0.01036
+    },
+    {
+     "data": "D1",
+     "model": "gp",
+     "C_FN": 10,
+     "C_FP": 50,
+     "best_other": "retest all",
+     "gap": 0.03592
+    },
+    {
+     "data": "D1",
+     "model": "xgb",
+     "C_FN": 2,
+     "C_FP": 50,
+     "best_other": "retest all",
+     "gap": 0.00921
+    },
+    {
+     "data": "D1",
+     "model": "xgb",
+     "C_FN": 5,
+     "C_FP": 50,
+     "best_other": "retest all",
+     "gap": 0.05296
+    },
+    {
+     "data": "D1",
+     "model": "xgb",
+     "C_FN": 10,
+     "C_FP": 20,
+     "best_other": "retest all",
+     "gap": 0.00432
+    },
+    {
+     "data": "D1",
+     "model": "xgb",
+     "C_FN": 10,
+     "C_FP": 50,
+     "best_other": "retest all",
+     "gap": 0.07199
+    },
+    {
+     "data": "D2",
+     "model": "gp",
+     "C_FN": 2,
+     "C_FP": 5,
+     "best_other": "point",
+     "gap": 0.00024
+    }
+   ],
+   "saving_vs_best_pct_where_cheapest": [
+    0.9065713658856667,
+    13.462623260555162
+   ],
+   "saving_vs_screen_pct": [
+    29.39301309427892,
+    46.66888257808567
+   ],
+   "saving_vs_retest_all_pct_gp": [
+    -3.592141319630726,
+    19.20054041139544
+   ],
+   "retest_share": [
+    0.04863723156308423,
+    0.2617528190482559
+   ],
+   "retest_share_gp": [
+    0.04863723156308423,
+    0.21217497988168302
+   ],
+   "value_of_passport_gp": [
+    0.8077567266754249,
+    1.0
+   ],
+   "untested_ever_cheapest": 0
+  }
+ },
+ "literature": {
+  "central, refund only": {
+   "q=0.0,D1": {
+    "point": 0.07786627578784272,
+    "two-way by cost": 0.07874373159982741,
+    "screen then test": 0.7477971591907698,
+    "three-way (ours)": 0.07874373159982741,
+    "retest all": 1.0,
+    "untested: all to second life": 0.5764616103725679,
+    "untested: recycle all": 1.1542203159141342,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "point"
+   },
+   "q=0.0,D2": {
+    "point": 0.05423885743164452,
+    "two-way by cost": 0.05825471350055685,
+    "screen then test": 0.8018827092893087,
+    "three-way (ours)": 0.05825471350055685,
+    "retest all": 1.0,
+    "untested: all to second life": 0.4497452470621881,
+    "untested: recycle all": 1.2569633131928206,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "point"
+   },
+   "q=0.5,D1": {
+    "point": 0.5778662757878427,
+    "two-way by cost": 0.5787437315998274,
+    "screen then test": 0.8862222646717107,
+    "three-way (ours)": 0.573638399614316,
+    "retest all": 1.0,
+    "untested: all to second life": 0.5764616103725679,
+    "untested: recycle all": 1.1542203159141342,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.06450791835327038,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.5,D2": {
+    "point": 0.5542388574316445,
+    "two-way by cost": 0.5582547135005568,
+    "screen then test": 0.9063655883750047,
+    "three-way (ours)": 0.5522519305248338,
+    "retest all": 1.0,
+    "untested: all to second life": 0.4497452470621881,
+    "untested: recycle all": 1.2569633131928206,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.07189911947565929,
+    "cheapest": "untested: all to second life"
+   },
+   "q=0.7,D1": {
+    "point": 0.7778662757878427,
+    "two-way by cost": 0.7787437315998275,
+    "screen then test": 0.9385558172786498,
+    "three-way (ours)": 0.7622732576146541,
+    "retest all": 1.0,
+    "untested: all to second life": 0.5764616103725679,
+    "untested: recycle all": 1.1542203159141342,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.11387961793558142,
+    "cheapest": "untested: all to second life"
+   },
+   "q=0.7,D2": {
+    "point": 0.7542388574316445,
+    "two-way by cost": 0.758254713500557,
+    "screen then test": 0.9471913519182119,
+    "three-way (ours)": 0.7421088475515223,
+    "retest all": 1.0,
+    "untested: all to second life": 0.4497452470621881,
+    "untested: recycle all": 1.2569633131928206,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.11107085549734921,
+    "cheapest": "untested: all to second life"
+   }
+  },
+  "central, refund + price": {
+   "q=0.0,D1": {
+    "point": 0.17656037402408986,
+    "two-way by cost": 0.1592657817878864,
+    "screen then test": 0.7477971591907698,
+    "three-way (ours)": 0.1556713671811441,
+    "retest all": 1.0,
+    "untested: all to second life": 1.752754896403078,
+    "untested: recycle all": 1.1542203159141342,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.044922433864186116,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.0,D2": {
+    "point": 0.12006584013757494,
+    "two-way by cost": 0.12258269507568324,
+    "screen then test": 0.8018827092893087,
+    "three-way (ours)": 0.11387681018135438,
+    "retest all": 1.0,
+    "untested: all to second life": 1.3674686566080045,
+    "untested: recycle all": 1.2569633131928206,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0439292065640845,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.5,D1": {
+    "point": 0.6765603740240899,
+    "two-way by cost": 0.6592657817878864,
+    "screen then test": 0.8862222646717107,
+    "three-way (ours)": 0.617581041252666,
+    "retest all": 1.0,
+    "untested: all to second life": 1.752754896403078,
+    "untested: recycle all": 1.1542203159141342,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.11867449536461465,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.5,D2": {
+    "point": 0.6200658401375749,
+    "two-way by cost": 0.6225826950756832,
+    "screen then test": 0.9063655883750047,
+    "three-way (ours)": 0.5805000458202003,
+    "retest all": 1.0,
+    "untested: all to second life": 1.3674686566080045,
+    "untested: recycle all": 1.2569633131928206,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.11573253588204156,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.7,D1": {
+    "point": 0.8765603740240899,
+    "two-way by cost": 0.8592657817878864,
+    "screen then test": 0.9385558172786498,
+    "three-way (ours)": 0.7811294908641357,
+    "retest all": 1.0,
+    "untested: all to second life": 1.752754896403078,
+    "untested: recycle all": 1.1542203159141342,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.1604921921101448,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.7,D2": {
+    "point": 0.820065840137575,
+    "two-way by cost": 0.8225826950756833,
+    "screen then test": 0.9471913519182119,
+    "three-way (ours)": 0.760274247881645,
+    "retest all": 1.0,
+    "untested: all to second life": 1.3674686566080045,
+    "untested: recycle all": 1.2569633131928206,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.1498352251314811,
+    "cheapest": "three-way (ours)"
+   }
+  },
+  "high margin, refund only": {
+   "q=0.0,D1": {
+    "point": 0.1505297683919749,
+    "two-way by cost": 0.13889531889536774,
+    "screen then test": 0.7974795903074711,
+    "three-way (ours)": 0.1280851570765697,
+    "retest all": 1.0,
+    "untested: all to second life": 0.5764616103725679,
+    "untested: recycle all": 3.9972957980738286,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.04897041586378161,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.0,D2": {
+    "point": 0.10837821131361339,
+    "two-way by cost": 0.08350814142217167,
+    "screen then test": 0.8248301799709975,
+    "three-way (ours)": 0.0793864811432534,
+    "retest all": 1.0,
+    "untested: all to second life": 0.4497452470621881,
+    "untested: recycle all": 4.353115346249375,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.04446131339079474,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.5,D1": {
+    "point": 0.6505297683919748,
+    "two-way by cost": 0.6388953188953678,
+    "screen then test": 0.9116633772745485,
+    "three-way (ours)": 0.5990795122171538,
+    "retest all": 1.0,
+    "untested: all to second life": 0.5764616103725679,
+    "untested: recycle all": 3.9972957980738286,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.10592868339128222,
+    "cheapest": "untested: all to second life"
+   },
+   "q=0.5,D2": {
+    "point": 0.6083782113136135,
+    "two-way by cost": 0.5835081414221717,
+    "screen then test": 0.9210055524023486,
+    "three-way (ours)": 0.5668918945521777,
+    "retest all": 1.0,
+    "untested: all to second life": 0.4497452470621881,
+    "untested: recycle all": 4.353115346249375,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.11013906096817606,
+    "cheapest": "untested: all to second life"
+   },
+   "q=0.7,D1": {
+    "point": 0.8505297683919749,
+    "two-way by cost": 0.8388953188953678,
+    "screen then test": 0.9510068261255447,
+    "three-way (ours)": 0.7747242664615489,
+    "retest all": 1.0,
+    "untested: all to second life": 0.5764616103725679,
+    "untested: recycle all": 3.9972957980738286,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.14841633504038773,
+    "cheapest": "untested: all to second life"
+   },
+   "q=0.7,D2": {
+    "point": 0.8083782113136135,
+    "two-way by cost": 0.7835081414221716,
+    "screen then test": 0.9558483267420833,
+    "three-way (ours)": 0.7507658223753938,
+    "retest all": 1.0,
+    "untested: all to second life": 0.4497452470621881,
+    "untested: recycle all": 4.353115346249375,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.1427285635702155,
+    "cheapest": "untested: all to second life"
+   }
+  },
+  "high margin, refund + price": {
+   "q=0.0,D1": {
+    "point": 0.35502393993747905,
+    "two-way by cost": 0.3592290979016797,
+    "screen then test": 0.7974795903074711,
+    "three-way (ours)": 0.2458782997289137,
+    "retest all": 1.0,
+    "untested: all to second life": 3.0137412990277848,
+    "untested: recycle all": 3.9972957980738286,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.13427347853028954,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.0,D2": {
+    "point": 0.24477171948030124,
+    "two-way by cost": 0.27472371278169433,
+    "screen then test": 0.8248301799709975,
+    "three-way (ours)": 0.1657491049080714,
+    "retest all": 1.0,
+    "untested: all to second life": 2.3512681516411194,
+    "untested: recycle all": 4.353115346249375,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.12926684279863662,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.5,D1": {
+    "point": 0.855023939937479,
+    "two-way by cost": 0.8592290979016798,
+    "screen then test": 0.9116633772745485,
+    "three-way (ours)": 0.6498124701868455,
+    "retest all": 1.0,
+    "untested: all to second life": 3.0137412990277848,
+    "untested: recycle all": 3.9972957980738286,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.18241994503467454,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.5,D2": {
+    "point": 0.7447717194803013,
+    "two-way by cost": 0.7747237127816942,
+    "screen then test": 0.9210055524023486,
+    "three-way (ours)": 0.6106895528378025,
+    "retest all": 1.0,
+    "untested: all to second life": 2.3512681516411194,
+    "untested: recycle all": 4.353115346249375,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.17165993896594267,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.7,D1": {
+    "point": 1.055023939937479,
+    "two-way by cost": 1.0592290979016799,
+    "screen then test": 0.9510068261255447,
+    "three-way (ours)": 0.8017707238613848,
+    "retest all": 1.0,
+    "untested: all to second life": 3.0137412990277848,
+    "untested: recycle all": 3.9972957980738286,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.2160091670143247,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.7,D2": {
+    "point": 0.9447717194803014,
+    "two-way by cost": 0.9747237127816943,
+    "screen then test": 0.9558483267420833,
+    "three-way (ours)": 0.7772080539261762,
+    "retest all": 1.0,
+    "untested: all to second life": 2.3512681516411194,
+    "untested: recycle all": 4.353115346249375,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.19873337004189398,
+    "cheapest": "three-way (ours)"
+   }
+  },
+  "low margin, refund only": {
+   "q=0.0,D1": {
+    "point": 0.048366644168756884,
+    "two-way by cost": 0.0,
+    "screen then test": 0.0,
+    "three-way (ours)": 0.0,
+    "retest all": 1.0,
+    "untested: all to second life": 0.5764616103725679,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "two-way by cost"
+   },
+   "q=0.0,D2": {
+    "point": 0.03225958092873411,
+    "two-way by cost": 0.0,
+    "screen then test": 0.0,
+    "three-way (ours)": 0.0,
+    "retest all": 1.0,
+    "untested: all to second life": 0.4497452470621881,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "two-way by cost"
+   },
+   "q=0.5,D1": {
+    "point": 0.5483666441687569,
+    "two-way by cost": 0.5,
+    "screen then test": 0.5,
+    "three-way (ours)": 0.5,
+    "retest all": 1.0,
+    "untested: all to second life": 0.5764616103725679,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "untested: recycle all"
+   },
+   "q=0.5,D2": {
+    "point": 0.532259580928734,
+    "two-way by cost": 0.5,
+    "screen then test": 0.5,
+    "three-way (ours)": 0.5,
+    "retest all": 1.0,
+    "untested: all to second life": 0.4497452470621881,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "untested: recycle all"
+   },
+   "q=0.7,D1": {
+    "point": 0.7483666441687569,
+    "two-way by cost": 0.7,
+    "screen then test": 0.7,
+    "three-way (ours)": 0.7,
+    "retest all": 1.0,
+    "untested: all to second life": 0.5764616103725679,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "untested: recycle all"
+   },
+   "q=0.7,D2": {
+    "point": 0.7322595809287341,
+    "two-way by cost": 0.7,
+    "screen then test": 0.7,
+    "three-way (ours)": 0.7,
+    "retest all": 1.0,
+    "untested: all to second life": 0.4497452470621881,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "untested: recycle all"
+   }
+  },
+  "low margin, refund + price": {
+   "q=0.0,D1": {
+    "point": 0.09308111316558725,
+    "two-way by cost": 0.0,
+    "screen then test": 0.0,
+    "three-way (ours)": 0.0,
+    "retest all": 1.0,
+    "untested: all to second life": 1.1093944869006764,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "two-way by cost"
+   },
+   "q=0.0,D2": {
+    "point": 0.06208323431795159,
+    "two-way by cost": 0.0,
+    "screen then test": 0.0,
+    "three-way (ours)": 0.0,
+    "retest all": 1.0,
+    "untested: all to second life": 0.8655301387339661,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "two-way by cost"
+   },
+   "q=0.5,D1": {
+    "point": 0.5930811131655872,
+    "two-way by cost": 0.5,
+    "screen then test": 0.5,
+    "three-way (ours)": 0.5,
+    "retest all": 1.0,
+    "untested: all to second life": 1.1093944869006764,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "untested: recycle all"
+   },
+   "q=0.5,D2": {
+    "point": 0.5620832343179516,
+    "two-way by cost": 0.5,
+    "screen then test": 0.5,
+    "three-way (ours)": 0.5,
+    "retest all": 1.0,
+    "untested: all to second life": 0.8655301387339661,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "untested: recycle all"
+   },
+   "q=0.7,D1": {
+    "point": 0.7930811131655872,
+    "two-way by cost": 0.7,
+    "screen then test": 0.7,
+    "three-way (ours)": 0.7,
+    "retest all": 1.0,
+    "untested: all to second life": 1.1093944869006764,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "untested: recycle all"
+   },
+   "q=0.7,D2": {
+    "point": 0.7620832343179517,
+    "two-way by cost": 0.7,
+    "screen then test": 0.7,
+    "three-way (ours)": 0.7,
+    "retest all": 1.0,
+    "untested: all to second life": 0.8655301387339661,
+    "untested: recycle all": 0.0,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.0,
+    "cheapest": "untested: recycle all"
+   }
+  },
+  "illustrative": {
+   "q=0.0,D1": {
+    "point": 0.5746236391797502,
+    "two-way by cost": 0.5239853796335835,
+    "screen then test": 0.7919094809324269,
+    "three-way (ours)": 0.26523234231773657,
+    "retest all": 1.0,
+    "untested: all to second life": 5.764616103725679,
+    "untested: recycle all": 3.55884597406858,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.15708747809208562,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.0,D2": {
+    "point": 0.3903652451713149,
+    "two-way by cost": 0.3915545912244185,
+    "screen then test": 0.8224361566553181,
+    "three-way (ours)": 0.1983686290366438,
+    "retest all": 1.0,
+    "untested: all to second life": 4.497452470621881,
+    "untested: recycle all": 3.87563688234453,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.14763249853637744,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.5,D1": {
+    "point": 1.0746236391797501,
+    "two-way by cost": 1.0239853796335834,
+    "screen then test": 0.9087335650307791,
+    "three-way (ours)": 0.6567663698135089,
+    "retest all": 1.0,
+    "untested: all to second life": 5.764616103725679,
+    "untested: recycle all": 3.55884597406858,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.20450499886076162,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.5,D2": {
+    "point": 0.8903652451713149,
+    "two-way by cost": 0.8915545912244185,
+    "screen then test": 0.9197879503296894,
+    "three-way (ours)": 0.6260773091565948,
+    "retest all": 1.0,
+    "untested: all to second life": 4.497452470621881,
+    "untested: recycle all": 3.87563688234453,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.18880040064587297,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.7,D1": {
+    "point": 1.27462363917975,
+    "two-way by cost": 1.2239853796335836,
+    "screen then test": 0.9496211490200043,
+    "three-way (ours)": 0.8037922580074985,
+    "retest all": 1.0,
+    "untested: all to second life": 5.764616103725679,
+    "untested: recycle all": 3.55884597406858,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.231969171106063,
+    "cheapest": "three-way (ours)"
+   },
+   "q=0.7,D2": {
+    "point": 1.0903652451713148,
+    "two-way by cost": 1.0915545912244184,
+    "screen then test": 0.955191027051998,
+    "three-way (ours)": 0.7885737227089553,
+    "retest all": 1.0,
+    "untested: all to second life": 4.497452470621881,
+    "untested: recycle all": 3.87563688234453,
+    "passport (exact SoH)": 0.0,
+    "three-way retest share": 0.21559206270950468,
+    "cheapest": "three-way (ours)"
+   }
+  }
+ }
+}

@@ -7,7 +7,8 @@ Label: measured capacity as % of rated (Co). Thresholds: 70% (Salinas' criterion
 Cells with no conductivity (46) are recycled by the arrival voltage check and left out of the model;
 cells without a measured capacity (45 more) are dropped. The pack column 'sb' is not used.
 Gaussian process, 5-fold split by pack, cross-fitted calibration (3 inner folds), equal weight per cell.
-Usage: python3 -I salinas.py
+Usage: python3 -I salinas.py        (Gaussian process regression, results_step5_salinas.csv)
+       python3 -I salinas.py clf    (calibrated classifiers and the pack-level safeguard, results_step5_salinas_clf.csv; Table 6)
 """
 import sys
 
@@ -91,7 +92,7 @@ def evaluate(P, thr):
     return r
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and (len(sys.argv) == 1 or sys.argv[1] != 'clf'):
     c, n_all, n_dead = load()
     print(f'cells: {n_all} in file, {n_dead} with no conductivity (recycled on the voltage check), {len(c)} modelled, '
           f'{c.Code.nunique()} packs; full test time per cell (t): mean {c.t.mean():.1f} h')
@@ -129,8 +130,16 @@ def logit(p):
 
 
 def run_clf(c, cols, thr, make):
+    """Out-of-fold calibrated probabilities (5 folds by pack), plus a pack-level safeguard.
+
+    Safeguard: inside each outer fold, the inner out-of-fold probabilities are calibrated by a second
+    cross-fit (Platt fitted on the other inner folds), and the three-way rule's cost on the training packs
+    is computed for every cost pair. If that cross-validated cost is not below 1 (the cost of testing every
+    cell), the rule is switched off for the outer fold's test packs and every cell is tested.
+    """
     y = (c.Co >= thr).astype(int).to_numpy()
     p_out = np.zeros(len(c))
+    guard = {pair: np.zeros(len(c), bool) for pair in COSTS}   # True = rule switched off for this cell
     for tr_i, te_i in StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=0).split(c, y, c.Code):
         tr = c.iloc[tr_i]
         oof_p, oof_y = [], []
@@ -138,12 +147,23 @@ def run_clf(c, cols, thr, make):
             m = make().fit(tr.iloc[fi][cols], y[tr_i][fi])
             oof_p.append(m.predict_proba(tr.iloc[ci][cols])[:, 1]); oof_y.append(y[tr_i][ci])
         platt = LogisticRegression().fit(logit(np.concatenate(oof_p))[:, None], np.concatenate(oof_y))
+        # second-level cross-fit for the safeguard: calibrate each inner fold with Platt fitted on the others
+        cal = []
+        for j in range(len(oof_p)):
+            pj = LogisticRegression().fit(logit(np.concatenate([oof_p[i] for i in range(len(oof_p)) if i != j]))[:, None],
+                                          np.concatenate([oof_y[i] for i in range(len(oof_y)) if i != j]))
+            cal.append(pj.predict_proba(logit(oof_p[j])[:, None])[:, 1])
+        p_in, y_in = np.concatenate(cal), np.concatenate(oof_y).astype(bool)
+        for c_fn, c_fp in COSTS:
+            a = np.argmin(np.column_stack([(1 - p_in) * c_fp, p_in * c_fn, np.ones_like(p_in)]), axis=1)
+            cv_cost = np.where(a == 2, 1.0, np.where((a == 0) & ~y_in, c_fp, np.where((a == 1) & y_in, c_fn, 0.0))).mean()
+            guard[(c_fn, c_fp)][te_i] = cv_cost >= 1.0
         m = make().fit(tr[cols], y[tr_i])
         p_out[te_i] = platt.predict_proba(logit(m.predict_proba(c.iloc[te_i][cols])[:, 1])[:, None])[:, 1]
-    return y.astype(bool), p_out
+    return y.astype(bool), p_out, guard
 
 
-def evaluate_p(elig, p):
+def evaluate_p(elig, p, guard=None):
     point = p >= 0.5
     r = {'balanced_acc': 0.5 * (np.mean(point[elig]) + np.mean(~point[~elig])), 'brier': np.mean((p - elig) ** 2),
          'share_eligible': elig.mean()}
@@ -156,6 +176,10 @@ def evaluate_p(elig, p):
         r[f'cost_ours_{c_fn}_{c_fp}'] = real.mean(); r[f'retest_{c_fn}_{c_fp}'] = np.mean(a == 2)
         r[f'FN_{c_fn}_{c_fp}'] = np.mean((a == 1) & elig) / elig.mean(); r[f'FP_{c_fn}_{c_fp}'] = np.mean((a == 0) & ~elig) / (~elig).mean()
         r[f'cost_point_{c_fn}_{c_fp}'] = pt.mean(); r[f'cost_twoway_{c_fn}_{c_fp}'] = real2.mean()
+        if guard is not None:
+            off = guard[(c_fn, c_fp)]
+            r[f'cost_guarded_{c_fn}_{c_fp}'] = np.where(off, 1.0, real).mean()
+            r[f'guard_off_share_{c_fn}_{c_fp}'] = off.mean()
     return r
 
 
@@ -165,15 +189,21 @@ def classifiers():
     for thr in [70, 80]:
         for name, cols in [('physical checks only', PHYS), ('physical + BMS data', BMS)]:
             for mname, make in MODELS.items():
-                elig, p = run_clf(c, cols, thr, make)
-                r = evaluate_p(elig, p)
+                elig, p, guard = run_clf(c, cols, thr, make)
+                r = evaluate_p(elig, p, guard)
                 rows.append({'threshold': thr, 'inputs': name, 'model': mname, **r})
                 print(f"thr {thr}, {name}, {mname}: balanced acc {r['balanced_acc']:.3f}, Brier {r['brier']:.3f}, "
                       f"cost {r['cost_ours_5_20']:.3f} (point {r['cost_point_5_20']:.3f}, two-way {r['cost_twoway_5_20']:.3f}), "
-                      f"retest {r['retest_5_20']:.2f}, FN {r['FN_5_20']:.3f}, FP {r['FP_5_20']:.3f}", flush=True)
+                      f"retest {r['retest_5_20']:.2f}, FN {r['FN_5_20']:.3f}, FP {r['FP_5_20']:.3f}; "
+                      f"with safeguard {r['cost_guarded_5_20']:.3f} (rule off for {r['guard_off_share_5_20']:.0%} of cells)", flush=True)
     R = pd.DataFrame(rows)
     R.to_csv('data/results_step5_salinas_clf.csv', index=False)
     cc = [f'cost_ours_{a}_{b}' for a, b in COSTS]; rr = [f'retest_{a}_{b}' for a, b in COSTS]
     print(R[['threshold', 'inputs', 'model']].assign(cost_min=R[cc].min(1).round(3), cost_max=R[cc].max(1).round(3),
           retest_min=R[rr].min(1).round(2), retest_max=R[rr].max(1).round(2),
-          below1=(R[cc] < 1).sum(1)).to_string(index=False))
+          below1=(R[cc] < 1).sum(1),
+          guarded_max=R[[f'cost_guarded_{a}_{b}' for a, b in COSTS]].max(1).round(3)).to_string(index=False))
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'clf':
+    classifiers()

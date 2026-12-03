@@ -22,6 +22,9 @@ plt.rcParams.update({
 })
 
 
+REF_LINE = dict(color=MUTED, lw=1.1, ls=(0, (6, 2, 1.5, 2)))   # 'retest every battery' reference, same in Figures 5 and 6
+
+
 def save(fig, name):
     for ext in ('png', 'pdf', 'svg'):
         fig.savefig(f'{OUT}/{name}.{ext}', bbox_inches='tight', facecolor='white')
@@ -73,7 +76,7 @@ axes[0].legend(loc='upper left')
 fig.tight_layout(w_pad=2.5)
 save(fig, 'Figure3_policies')
 
-# ---- Figure 4: rest length (step 5a) ----
+# ---- Figure 5: rest length (step 5a) ----
 T = pd.read_csv('data/results_step5_time.csv')
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7))
 for ds in ['D1', 'D2', 'D3']:
@@ -81,10 +84,10 @@ for ds in ['D1', 'D2', 'D3']:
     axes[0].plot(t.rest_min, t.MAE, color=C[ds], marker=MK[ds], label=NAME[ds])
     axes[1].plot(t.rest_min, t.cost_ours_5_20, color=C[ds], marker=MK[ds], label=NAME[ds] + ', three-way')
     axes[1].plot(t.rest_min, t.cost_point_5_20, color=C[ds], marker=MK[ds], ls='--', lw=1.1, mfc='white', alpha=0.9)
-axes[1].axhline(1.0, color=MUTED, lw=1, ls=':')
+axes[1].axhline(1.0, **REF_LINE)
 axes[1].text(0.52, 1.03, 'retest every battery', color=MUTED, fontsize=7.5, va='bottom')
 for ax in axes:
-    ax.set_xscale('log'); ax.set_xticks([0.5, 1, 2, 4, 10, 26, 59], ['0.5', '1', '2', '4', '10', '26', '59'])
+    ax.set_xscale('log'); ax.set_xticks([0.5, 1, 2, 4, 6, 10, 16, 26, 59], ['0.5', '1', '2', '4', '6', '10', '16', '26', '59'])
     ax.minorticks_off(); ax.set_xlabel('Rest after full charge (min)')
 axes[0].set_ylabel('SoH error, MAE (points)'); axes[0].set_ylim(0, None)
 axes[1].set_ylabel('Cost per battery (full tests)'); axes[1].set_ylim(0, 1.5)
@@ -96,7 +99,7 @@ panel_label(axes[0], 'a'); panel_label(axes[1], 'b')
 fig.tight_layout(w_pad=2.5)
 save(fig, 'Figure5_rest_length')
 
-# ---- Figure 5: new chemistry (step 5b) ----
+# ---- Figure 6: new chemistry (step 5b) ----
 L = pd.read_csv('data/results_step5_loco.csv')
 same = T[T.rest_min == 26].set_index('data')
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7))
@@ -108,7 +111,7 @@ for ds in ['D1', 'D2', 'D3']:
         xk = np.arange(len(m)) + off[ds]
         ax.errorbar(xk, m, yerr=[m - lo, hi - m], color=C[ds], marker=MK[ds], capsize=2, lw=1.6, elinewidth=1, label=NAME[ds])
         ax.axhline(same.loc[ds, ref], color=C[ds], lw=1, ls=':')
-axes[1].axhline(1.0, color=MUTED, lw=1, ls='--')
+axes[1].axhline(1.0, **REF_LINE)
 axes[1].text(2.95, 1.04, 'retest every battery', color=MUTED, fontsize=7.5, ha='right', va='bottom')
 for ax in axes:
     ax.set_xticks(range(4), ['0', '1', '2', '4']); ax.set_xlabel('Cells of the new chemistry in training')
@@ -121,25 +124,40 @@ fig.tight_layout(w_pad=2.5)
 save(fig, 'Figure6_new_chemistry')
 print(sorted(os.listdir(OUT)))
 
-# ---- Figure 6: savings map over error costs, with the literature-based region (case_study.py) ----
+# ---- Figure 4: savings map over error costs, with the literature-based region (case_study.py) ----
 import json  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 CS = json.load(open('data/results_case_study.json'))
 cmap = LinearSegmentedColormap.from_list('div', [(0, '#b8312f'), (0.25, '#e98e8c'), (0.5, '#f0efec'), (0.62, '#b7d3f6'), (0.75, '#5598e7'), (0.88, '#1c5cab'), (1, '#0d366b')])
 norm = TwoSlopeNorm(vmin=-15, vcenter=0, vmax=70)
-fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2), sharey=True)
+CASE_PTS = {k: (v['C_FN'], v['C_FP']) for k, v in CS['cases'].items()}
 for ax, ds in zip(axes, ['D1', 'D2']):
     m = CS[ds]['map']; fn, fp, S = np.array(m['C_FN']), np.array(m['C_FP']), np.array(m['saving_pct'])
     pc = ax.pcolormesh(fn, fp, S, cmap=cmap, norm=norm, shading='nearest', rasterized=True)
-    ax.contour(fn, fp, S, levels=[25, 50], colors=['white', 'white'], linewidths=[0.9, 0.9], linestyles=['--', '-'])
-    ax.add_patch(Rectangle((0.5, 2.85), 4.62 - 0.5, 9.46 - 2.85, fill=False, ec=INK, lw=1.2, ls='--'))
-    ax.text(0.55, 10.1, 'literature range', fontsize=7.2, color=INK, va='bottom')
-    ax.axvline(1.0, color=INK, lw=0.8, ls=':')
-    for (x, y, lab) in [(0.62, 5.08, 'central'), (4.62, 9.46, 'high margin'), (5, 20, 'illustrative')]:
-        ax.plot(x, y, marker='o', ms=5, mfc='white', mec=INK, mew=1.2)
-        ax.text(x * 1.12, y * 1.06, lab, fontsize=7.2, color=INK if lab != 'illustrative' else 'white')
+    cs = ax.contour(fn, fp, S, levels=[25, 50], colors=['white', 'white'], linewidths=[0.9, 0.9], linestyles=['--', '-'])
+    # retest band exists only where 1/C_FN + 1/C_FP < 1 (Section 4.4); below/left of this curve the rule is two-way
+    xb = np.geomspace(1.0 + 1e-3, 20, 400); yb = xb / (xb - 1)
+    keep = yb <= 60
+    ax.plot(xb[keep], yb[keep], color=INK, lw=1.0, ls=':')
+    lb = m['lit_box']
+    ax.add_patch(Rectangle((lb['C_FN'][0], lb['C_FP'][0]), lb['C_FN'][1] - lb['C_FN'][0], lb['C_FP'][1] - lb['C_FP'][0],
+                           fill=False, ec=INK, lw=1.2, ls='--'))
+    ax.text(0.53, lb['C_FP'][1] * 1.06, 'literature range', fontsize=7.2, color=INK, va='bottom',
+            bbox=dict(fc='white', ec='none', alpha=0.75, pad=0.6))
+    for nm, lab in [('central', 'central'), ('high margin', 'high margin')]:
+        (x0, y0), (x1, y1) = CASE_PTS[f'{nm}, refund only'], CASE_PTS[f'{nm}, refund + price']
+        ax.plot([x0, x1], [y0, y1], color=INK, lw=1.1)
+        for (x, y) in [(x0, y0), (x1, y1)]:
+            ax.plot(x, y, marker='o', ms=5, mfc='white', mec=INK, mew=1.2)
+        ax.text(x1 * 1.08, y1 * 1.05, lab, fontsize=7.2, color=INK)
+    ax.plot(5, 20, marker='o', ms=5, mfc='white', mec=INK, mew=1.2)
+    ax.text(5 / 1.1, 20 * 1.12, 'illustrative', fontsize=7.2, color='white', ha='right')
+    gx, gy = np.meshgrid([2, 5, 10], [5, 10, 20, 50])
+    ax.plot(gx.ravel(), gy.ravel(), ls='none', marker='+', ms=4, mew=0.8, color=INK, alpha=0.7)
     ax.set_xscale('log'); ax.set_yscale('log'); ax.grid(False)
+    ax.set_xlim(fn.min() / 1.08, fn.max() * 1.08); ax.set_ylim(fp.min() / 1.08, fp.max() * 1.08)
     ax.set_xticks([0.5, 1, 2, 5, 10, 20], ['0.5', '1', '2', '5', '10', '20'])
     ax.set_yticks([1, 2, 5, 10, 20, 50], ['1', '2', '5', '10', '20', '50'])
     ax.set_xlabel('C_FN: recycling an eligible battery\n(in full tests)')

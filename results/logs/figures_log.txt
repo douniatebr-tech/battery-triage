@@ -1,0 +1,2 @@
+['Figure2_errors_at_threshold.pdf', 'Figure2_errors_at_threshold.png', 'Figure2_errors_at_threshold.svg', 'Figure3_policies.pdf', 'Figure3_policies.png', 'Figure3_policies.svg', 'Figure4_cost_map.pdf', 'Figure4_cost_map.png', 'Figure4_cost_map.svg', 'Figure5_rest_length.pdf', 'Figure5_rest_length.png', 'Figure5_rest_length.svg', 'Figure6_new_chemistry.pdf', 'Figure6_new_chemistry.png', 'Figure6_new_chemistry.svg']
+fig6 done

@@ -1,0 +1,144 @@
+--- Table 5 (illustrative costs, Gaussian process) ---
+OK       Table 5 point q=0.0 D1: computed 0.57462, article 0.57
+OK       Table 5 point q=0.0 D2: computed 0.39037, article 0.39
+OK       Table 5 two-way q=0.0 D1: computed 0.52399, article 0.52
+OK       Table 5 two-way q=0.0 D2: computed 0.39155, article 0.39
+OK       Table 5 screen q=0.0 D1: computed 0.79191, article 0.79
+OK       Table 5 screen q=0.0 D2: computed 0.82244, article 0.82
+OK       Table 5 three-way q=0.0 D1: computed 0.26523, article 0.27
+OK       Table 5 three-way q=0.0 D2: computed 0.19837, article 0.2
+OK       Table 5 share three-way q=0.0 D1: computed 15.70875, article 16
+OK       Table 5 share three-way q=0.0 D2: computed 14.76325, article 15
+OK       Table 5 share screen q=0.0 D1: computed 76.30377, article 76
+OK       Table 5 share screen q=0.0 D2: computed 81.93341, article 82
+OK       Table 5 point q=0.5 D1: computed 1.07462, article 1.07
+OK       Table 5 point q=0.5 D2: computed 0.89037, article 0.89
+OK       Table 5 two-way q=0.5 D1: computed 1.02399, article 1.02
+OK       Table 5 two-way q=0.5 D2: computed 0.89155, article 0.89
+OK       Table 5 screen q=0.5 D1: computed 0.90873, article 0.91
+OK       Table 5 screen q=0.5 D2: computed 0.91979, article 0.92
+OK       Table 5 three-way q=0.5 D1: computed 0.65677, article 0.66
+OK       Table 5 three-way q=0.5 D2: computed 0.62608, article 0.63
+OK       Table 5 share three-way q=0.5 D1: computed 20.45050, article 20
+OK       Table 5 share three-way q=0.5 D2: computed 18.88004, article 19
+OK       Table 5 share screen q=0.5 D1: computed 78.42432, article 78
+OK       Table 5 share screen q=0.5 D2: computed 83.85593, article 84
+OK       Table 5 point q=0.7 D1: computed 1.27462, article 1.27
+OK       Table 5 point q=0.7 D2: computed 1.09037, article 1.09
+OK       Table 5 two-way q=0.7 D1: computed 1.22399, article 1.22
+OK       Table 5 two-way q=0.7 D2: computed 1.09155, article 1.09
+OK       Table 5 screen q=0.7 D1: computed 0.94962, article 0.95
+OK       Table 5 screen q=0.7 D2: computed 0.95519, article 0.96
+OK       Table 5 three-way q=0.7 D1: computed 0.80379, article 0.8
+OK       Table 5 three-way q=0.7 D2: computed 0.78857, article 0.79
+OK       Table 5 share three-way q=0.7 D1: computed 23.19692, article 23
+OK       Table 5 share three-way q=0.7 D2: computed 21.55921, article 22
+OK       Table 5 share screen q=0.7 D1: computed 79.66650, article 80
+OK       Table 5 share screen q=0.7 D2: computed 85.06368, article 85
+OK       Table 5 untested SL D1: computed 5.76462, article 5.76
+OK       Table 5 untested RC D1: computed 3.55885, article 3.56
+OK       Table 5 untested SL D2: computed 4.49745, article 4.5
+OK       Table 5 untested RC D2: computed 3.87564, article 3.88
+--- grid claims (48 settings) ---
+OK       three-way cheapest settings q=0.5 r=0.5: computed 48.00000, article 48
+OK       passport value min q=0.5: computed 0.57817, article 0.58
+OK       passport value max q=0.5: computed 0.70061, article 0.7
+OK       saving vs retest all min q=0.5: computed 29.93870, article 30
+OK       saving vs retest all max q=0.5: computed 42.18291, article 42
+OK       three-way cheapest settings q=0.7 r=0.3: computed 48.00000, article 48
+OK       passport value min q=0.7: computed 0.75831, article 0.76
+OK       passport value max q=0.7: computed 0.85394, article 0.85
+OK       saving vs retest all min q=0.7: computed 14.60616, article 15
+OK       saving vs retest all max q=0.7: computed 24.16913, article 24
+OK       three-way cheapest settings q=0.5 r=1.0: computed 47.00000, article 47
+OK       three-way cheapest settings q=0.0 r=1.0: computed 47.00000, article 47
+OK       passport value min q=0.0: computed 0.10776, article 0.11
+OK       passport value max q=0.0: computed 0.33592, article 0.34
+OK       retest all cheaper at q=0.7, r=1 (settings): computed 6.00000, article 6
+OK       untested at illustrative costs, min: computed 3.55885, article 3.6
+OK       untested at illustrative costs, max: computed 5.76462, article 5.8
+--- literature prices (Section 4.7) ---
+OK       C_FN central: computed 1.62162, article 1.62
+OK       C_FP central price: computed 6.08108, article 6.1
+OK       C_FN high: computed 5.61600, article 5.6
+OK       C_FP high price: computed 10.45600, article 10.5
+OK       C_FP low price: computed 3.84898, article 3.8
+OK       C_FP refund: computed 2.00000, article 2.0
+OK       margin central: computed 30.00000, article 30
+OK       margin high: computed 70.20000, article 70
+OK       margin low: computed -10.20000, article -10
+OK       Table 4 best other cost central refund D1: computed 0.07787, article 0.078
+OK       Table 4 best other cost central refund D2: computed 0.05424, article 0.054
+OK       Table 4 best other cost central price D1: computed 0.15927, article 0.159
+OK       Table 4 best other cost central price D2: computed 0.12007, article 0.12
+OK       Table 4 best other cost high refund D1: computed 0.13890, article 0.139
+OK       Table 4 best other cost high refund D2: computed 0.08351, article 0.084
+OK       Table 4 best other cost high price D1: computed 0.35502, article 0.355
+OK       Table 4 best other cost high price D2: computed 0.24477, article 0.245
+OK       Table 4 best other cost illustrative D1: computed 0.52399, article 0.524
+OK       Table 4 best other cost illustrative D2: computed 0.39037, article 0.39
+OK       untested SL refund-only D1: computed 0.57646, article 0.58
+OK       untested SL refund-only D2: computed 0.44975, article 0.45
+OK       quick test refund-only q=0.5 D1 min: computed 0.57364, article 0.57
+OK       quick test refund-only q=0.5 D1 max: computed 0.59908, article 0.6
+OK       quick test refund-only q=0.5 D2 min: computed 0.55225, article 0.55
+OK       quick test refund-only q=0.5 D2 max: computed 0.56689, article 0.57
+OK       quick test refund-only q=0.7 D1 min: computed 0.76227, article 0.76
+OK       quick test refund-only q=0.7 D1 max: computed 0.77472, article 0.77
+OK       quick test refund-only q=0.7 D2 min: computed 0.74211, article 0.74
+OK       quick test refund-only q=0.7 D2 max: computed 0.75077, article 0.75
+OK       quick test refund+price min: computed 0.58050, article 0.58
+OK       quick test refund+price max: computed 0.80177, article 0.8
+OK       untested refund+price min: computed 1.15422, article 1.15
+OK       passport value, literature, charge counted, min: computed 0.44975, article 0.45
+OK       passport value, literature, charge counted, max: computed 0.80177, article 0.8
+--- Section 5.1 (per-cell loops) ---
+OK       errors within 1 pt D1 (%): computed 61.54422, article 62
+OK       misrouted within 1 pt D1 (%): computed 30.79445, article 31
+OK       misrouted beyond 3 pt D1 (%): computed 0.79077, article 0.8
+OK       per cycle beyond 3 pt D1 (%): computed 0.09257, article 0.09
+OK       errors within 1 pt D2 (%): computed 82.35656, article 82
+OK       misrouted within 1 pt D2 (%): computed 30.69401, article 31
+OK       misrouted beyond 3 pt D2 (%): computed 0.01047, article 0.01
+OK       near-threshold coverage gp D1 (%): computed 88.69239, article 89
+OK       near-threshold coverage xgb D1 (%): computed 92.53055, article 93
+OK       near-threshold mean p D1: computed 0.55703, article 0.56
+OK       near-threshold share eligible D1: computed 0.55814, article 0.56
+OK       near-threshold coverage gp D2 (%): computed 93.11805, article 93
+OK       near-threshold coverage xgb D2 (%): computed 92.06678, article 92
+OK       near-threshold mean p D2: computed 0.58586, article 0.59
+OK       near-threshold share eligible D2: computed 0.60494, article 0.6
+OK       p>=0.98 eligible min (%): computed 99.62977, article 99.6
+OK       p>=0.98 eligible max (%): computed 99.77400, article 99.8
+OK       p>=0.98 mean p min: computed 0.99871, article 0.999
+OK       0.95<=p<0.98 eligible min (%): computed 93.64499, article 94
+OK       0.95<=p<0.98 eligible max (%): computed 96.70028, article 97
+OK       0.95<=p<0.98 mean p: computed 0.96697, article 0.97
+--- result files (Figure 4 map, cold start, retired cells) ---
+OK       map saving min (%): computed -13.24400, article -13
+OK       map saving max (%): computed 69.29700, article 69
+OK       map largest loss: computed 0.00836, article 0.008
+OK       literature box min (%): computed -12.90149, article -13
+OK       literature box max (%): computed 29.71994, article 30
+OK       map at (2, 5), Dataset 2 (%): computed -0.22100, article -0.2
+OK       exception at (2, 5), full tests: computed 0.00024, article 0.0002
+OK       cold start 40x1 pooled coverage (%): computed 85.89840, article 86
+OK       cold start 40x1 target-only coverage (%): computed 87.91614, article 88
+OK       cold start 40x1 balanced coverage (%): computed 87.44290, article 87
+OK       cold start 4x10 pooled coverage (%): computed 76.21312, article 76
+OK       cold start 4x10 target-only coverage (%): computed 77.70686, article 78
+OK       cold start 40x1 target-only cost: computed 0.36605, article 0.37
+OK       cold start Dataset 2 40x1 pooled coverage (%): computed 91.36174, article 91
+OK       retired cells: settings above full testing, rule: computed 24.00000, article 24
+OK       retired cells: settings above full testing, safeguard: computed 14.00000, article 14
+OK       retired cells: guarded cost, 80%, BMS, XGBoost: computed 1.05726, article 1.06
+OK       2-min rest, Dataset 1, charge counted q=0.5: computed 1.16325, article 1.16
+OK       short-lived cells, min cycles: computed 28.00000, article 28
+OK       short-lived cells, max cycles: computed 32.00000, article 32
+OK       share of the 0.8% from those four cells: computed 0.98476, article 0.98
+OK       raw cycles used for q: computed 282.00000, article 282
+OK       median charge (h): computed 1.84000, article 1.84
+OK       median discharge (h): computed 0.88000, article 0.88
+OK       median q: computed 0.67700, article 0.68
+
+ALL CHECKS PASSED

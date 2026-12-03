@@ -1,0 +1,29 @@
+thr 70, physical checks only, logistic: balanced acc 0.502, Brier 0.252, cost 1.000 (point 8.526, two-way 2.582), retest 1.00, FN 0.000, FP 0.000; with safeguard 1.000 (rule off for 100% of cells)
+thr 70, physical checks only, xgboost: balanced acc 0.631, Brier 0.224, cost 1.003 (point 5.064, two-way 2.572), retest 0.97, FN 0.014, FP 0.000; with safeguard 1.000 (rule off for 100% of cells)
+thr 70, physical + BMS data, logistic: balanced acc 0.636, Brier 0.233, cost 1.052 (point 4.910, two-way 2.582), retest 0.96, FN 0.035, FP 0.000; with safeguard 1.000 (rule off for 80% of cells)
+thr 70, physical + BMS data, xgboost: balanced acc 0.685, Brier 0.206, cost 0.961 (point 4.035, two-way 2.296), retest 0.95, FN 0.004, FP 0.000; with safeguard 0.990 (rule off for 60% of cells)
+thr 80, physical checks only, logistic: balanced acc 0.500, Brier 0.225, cost 1.000 (point 1.691, two-way 1.691), retest 1.00, FN 0.000, FP 0.000; with safeguard 1.000 (rule off for 80% of cells)
+thr 80, physical checks only, xgboost: balanced acc 0.555, Brier 0.200, cost 0.927 (point 2.688, two-way 1.691), retest 0.89, FN 0.022, FP 0.000; with safeguard 0.946 (rule off for 60% of cells)
+thr 80, physical + BMS data, logistic: balanced acc 0.568, Brier 0.206, cost 1.062 (point 1.739, two-way 1.691), retest 0.92, FN 0.082, FP 0.000; with safeguard 1.002 (rule off for 80% of cells)
+thr 80, physical + BMS data, xgboost: balanced acc 0.625, Brier 0.193, cost 1.035 (point 2.434, two-way 1.575), retest 0.76, FN 0.160, FP 0.000; with safeguard 1.057 (rule off for 20% of cells)
+/tmp/claude-0/-home-claude/6a39ff3e-619e-5b13-aea7-9979aa7f1f20/scratchpad/rev/salinas.py:202: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  print(R[['threshold', 'inputs', 'model']].assign(cost_min=R[cc].min(1).round(3), cost_max=R[cc].max(1).round(3),
+/tmp/claude-0/-home-claude/6a39ff3e-619e-5b13-aea7-9979aa7f1f20/scratchpad/rev/salinas.py:202: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  print(R[['threshold', 'inputs', 'model']].assign(cost_min=R[cc].min(1).round(3), cost_max=R[cc].max(1).round(3),
+/tmp/claude-0/-home-claude/6a39ff3e-619e-5b13-aea7-9979aa7f1f20/scratchpad/rev/salinas.py:203: Pandas4Warning: Starting with pandas version 4.0 all arguments of min will be keyword-only.
+  retest_min=R[rr].min(1).round(2), retest_max=R[rr].max(1).round(2),
+/tmp/claude-0/-home-claude/6a39ff3e-619e-5b13-aea7-9979aa7f1f20/scratchpad/rev/salinas.py:203: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  retest_min=R[rr].min(1).round(2), retest_max=R[rr].max(1).round(2),
+/tmp/claude-0/-home-claude/6a39ff3e-619e-5b13-aea7-9979aa7f1f20/scratchpad/rev/salinas.py:204: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  below1=(R[cc] < 1).sum(1),
+/tmp/claude-0/-home-claude/6a39ff3e-619e-5b13-aea7-9979aa7f1f20/scratchpad/rev/salinas.py:205: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  guarded_max=R[[f'cost_guarded_{a}_{b}' for a, b in COSTS]].max(1).round(3)).to_string(index=False))
+ threshold               inputs    model  cost_min  cost_max  retest_min  retest_max  below1  guarded_max
+        70 physical checks only logistic     1.000     1.003        0.84        1.00       0        1.006
+        70 physical checks only  xgboost     0.881     1.003        0.57        1.00       8        1.001
+        70  physical + BMS data logistic     0.878     1.052        0.55        1.00       4        1.000
+        70  physical + BMS data  xgboost     0.773     1.000        0.41        1.00      10        1.000
+        80 physical checks only logistic     0.677     1.000        0.00        1.00       4        1.000
+        80 physical checks only  xgboost     0.672     0.997        0.14        1.00      12        1.000
+        80  physical + BMS data logistic     0.638     1.062        0.07        0.99       8        1.002
+        80  physical + BMS data  xgboost     0.601     1.062        0.16        0.97       4        1.057

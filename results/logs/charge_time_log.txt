@@ -1,0 +1,12 @@
+                 charge_h  discharge_h      q
+file                                         
+CY25-1_1-#1.csv     1.890        0.883  0.682
+CY25-1_1-#2.csv     1.869        0.862  0.684
+CY25-1_1-#3.csv     1.789        0.895  0.666
+CY25-1_1-#4.csv     1.861        0.894  0.676
+CY25-1_1-#5.csv     1.851        0.861  0.682
+CY25-1_1-#6.csv     1.774        0.866  0.672
+CY25-1_1-#7.csv     1.822        0.848  0.682
+CY25-1_1-#8.csv     1.846        0.857  0.683
+CY25-1_1-#9.csv     1.841        0.897  0.672
+all files: 282 complete cycles; median charge 1.84 h, median discharge 0.88 h, median q 0.677

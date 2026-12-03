@@ -1,0 +1,17 @@
+D1 | central, refund only: C_FN 1.62, C_FP 2.00 -> ours 0.079 [0.059, 0.101], retest 0.000; best other = point (0.078), saving -1% [-7, 4]; vs screen 0.67 [0.62, 0.72]
+D1 | central, refund + price: C_FN 1.62, C_FP 6.08 -> ours 0.156 [0.112, 0.208], retest 0.045; best other = two-way by cost (0.159), saving 2% [-3, 6]; vs screen 0.59 [0.53, 0.65]
+D1 | high margin, refund only: C_FN 5.62, C_FP 2.00 -> ours 0.128 [0.100, 0.162], retest 0.049; best other = two-way by cost (0.139), saving 8% [2, 13]; vs screen 0.67 [0.62, 0.72]
+D1 | high margin, refund + price: C_FN 5.62, C_FP 10.46 -> ours 0.246 [0.184, 0.320], retest 0.134; best other = point (0.355), saving 31% [20, 40]; vs screen 0.55 [0.48, 0.62]
+D1 | low margin, refund only: C_FN 0.00, C_FP 2.00 -> ours 0.000 [0.000, 0.000], retest 0.000; best other = two-way by cost (0.000); vs screen 0.00 [0.00, 0.00]
+D1 | low margin, refund + price: C_FN 0.00, C_FP 3.85 -> ours 0.000 [0.000, 0.000], retest 0.000; best other = two-way by cost (0.000); vs screen 0.00 [0.00, 0.00]
+D1 | illustrative: C_FN 5.00, C_FP 20.00 -> ours 0.265 [0.193, 0.354], retest 0.157; best other = two-way by cost (0.524), saving 49% [40, 59]; vs screen 0.53 [0.44, 0.60]
+D1 map: saving vs best other -3.6% to 63.7%; largest absolute loss 0.0039; literature box -3.6% to 29.2% (median 0.9%)
+D2 | central, refund only: C_FN 1.62, C_FP 2.00 -> ours 0.058 [0.043, 0.076], retest 0.000; best other = point (0.054), saving -7% [-18, 1]; vs screen 0.74 [0.68, 0.81]
+D2 | central, refund + price: C_FN 1.62, C_FP 6.08 -> ours 0.114 [0.083, 0.149], retest 0.044; best other = point (0.120), saving 5% [-39, 32]; vs screen 0.69 [0.61, 0.76]
+D2 | high margin, refund only: C_FN 5.62, C_FP 2.00 -> ours 0.079 [0.060, 0.104], retest 0.044; best other = two-way by cost (0.084), saving 5% [-3, 11]; vs screen 0.75 [0.68, 0.81]
+D2 | high margin, refund + price: C_FN 5.62, C_FP 10.46 -> ours 0.166 [0.123, 0.220], retest 0.129; best other = point (0.245), saving 32% [13, 47]; vs screen 0.66 [0.57, 0.74]
+D2 | low margin, refund only: C_FN 0.00, C_FP 2.00 -> ours 0.000 [0.000, 0.000], retest 0.000; best other = two-way by cost (0.000); vs screen 0.00 [0.00, 0.00]
+D2 | low margin, refund + price: C_FN 0.00, C_FP 3.85 -> ours 0.000 [0.000, 0.000], retest 0.000; best other = two-way by cost (0.000); vs screen 0.00 [0.00, 0.00]
+D2 | illustrative: C_FN 5.00, C_FP 20.00 -> ours 0.198 [0.136, 0.288], retest 0.148; best other = point (0.390), saving 49% [26, 65]; vs screen 0.62 [0.51, 0.71]
+D2 map: saving vs best other -13.2% to 69.3%; largest absolute loss 0.0084; literature box -12.9% to 29.7% (median 0.0%)
+EXIT OK

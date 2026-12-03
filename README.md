@@ -44,17 +44,35 @@ Run every script from the repository's top folder. Intermediate files (`data/*.p
 | 4 | `python cnn.py 1000`, `python compare_step4.py`, `python check_step4.py` | `results_step4.json`, `results_step4_grid.csv` | Section 5.1, Table 2 |
 | 5a | `python robust.py time` | `results_step5_time.csv` | Section 5.4, Figure 5 |
 | 5b | `python robust.py loco`, then `python check_step5.py` | `results_step5_loco.csv` | Section 5.5, Figure 6 |
-| 5c | `python salinas.py` (needs the retired-cell files, see `data/README.md`) | `results_step5_salinas.csv`, `results_step5_salinas_clf.csv` | Section 5.6, Table 5 |
-| 5d | `python coldstart.py` | `results_coldstart.csv` | Section 5.5 (cold start: cells or measurements) |
+| 3c | `python threshold_stats.py` | `results_threshold.json` | Section 5.1: where routing errors sit (Figure 2), calibration near the threshold and in the tails |
+| 5c | `python salinas.py`, then `python salinas.py clf` (both need the retired-cell files, see `data/README.md`) | `results_step5_salinas.csv`, `results_step5_salinas_clf.csv` | Section 5.6, Table 6 (classifiers and the pack-level safeguard) |
+| 5d | `python coldstart.py` | `results_coldstart.csv` | Section 5.5 (cold start: cells or measurements; calibration on the new chemistry) |
 | 6 | `python case_study.py` | `results_case_study.json` | Sections 4.7 and 5.3, Table 4, Figure 4 |
+| 6b | `python charge.py` | `results_charge.json` | Section 5.3 and Table 5 (the charge of the quick test counted; policies without any measurement) |
+| 6c | (optional) `python charge_time.py <raw Dataset 1 CSV files>` | `results/logs/charge_time_log.txt` | Section 4.5 (share q of a full test taken by the charge; needs the raw Zhu et al. files) |
 | 7 | `python figures.py` | `figures/` | Figures 2 to 6 |
 | 8 | `python export_demo.py` | `demo/model.json` (then rebuild the page from `demo/template.html`) | Section 4.9 |
+| 9 | `python check_revision.py` | `results/logs/check_revision_log.txt` | Independent check of every number added in version 1.2.0 (137 checks) |
+
+`costs.py` holds the cost model shared by `case_study.py`, `charge.py`, `threshold_stats.py` and `figures.py`; `check_revision.py` deliberately does not use it.
 
 `cnn.py pilot` repeats the choice of the number of training steps. All random seeds are fixed. Steps 2 to 5 take from a few minutes to about an hour each on a laptop CPU.
+
+## What changed in version 1.2.0
+
+- The charge of the quick test is counted (`charge.py`, Table 5): every policy that runs the quick test pays a share q of a full test, and a retest on the same channel costs 1 - q.
+- Two baselines without any measurement (all batteries to second life, or all recycled, untested) are compared with the other policies.
+- The cost case study states every money flow and bounds the cost of a second-life failure, from refund only to refund plus the price (`case_study.py`, Table 4). The savings map (Figure 4) is computed on a grid that contains every reported cost setting and shows the boundary of the retest region.
+- Routing-error statistics are reported with each battery weighted equally, and the calibration of p is checked near the threshold and in the tails (`threshold_stats.py`).
+- Cold start: the scale factor can also be set from the new chemistry alone, or with old and new cells weighted equally (`coldstart.py`).
+- Retired cells: a pack-level safeguard switches the rule off when its cross-validated cost on the training packs is not below that of testing every cell (`salinas.py clf`).
+- Figures 4 to 6 redrawn (the same line style for "retest every battery" in Figures 5 and 6).
+- All other results are unchanged: re-running the decision grid (step 3), the retired-cell models (step 5c) and the cold-start test (step 5d) reproduces the earlier result files exactly.
 
 ## Data sources
 
 - Zhu, J. et al. Data-driven capacity estimation of commercial lithium-ion batteries from voltage relaxation [dataset]. Zenodo, version 2, 2022. https://doi.org/10.5281/zenodo.6405084 (CC BY 4.0). Article: *Nature Communications* 13, 2261 (2022), https://doi.org/10.1038/s41467-022-29837-w
+- Salinas, F.; Krüger, L.; Neupert, S.; Kowal, J. A second life for Li-ion cells rescued from notebook batteries. *Journal of Energy Storage* 24, 100747 (2019), https://doi.org/10.1016/j.est.2019.04.021
 - Salinas, F. Data for: A second life for Li-ion cells rescued from notebook batteries [dataset]. Mendeley Data, version 4, 2019. https://doi.org/10.17632/kg75m9ydfz.4 (CC BY 4.0)
 
 ## Licence

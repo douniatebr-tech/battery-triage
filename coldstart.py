@@ -10,6 +10,10 @@ Stricter than robust.py loco: the target cells contribute only their m labelled 
 and to the cross-fitted calibration (3 inner folds). In each repeat the 40 candidate cells are drawn at
 random and all designs are scored on the same test cells (the target cells not drawn), every cycle,
 equal weight per cell. 5 repeats.
+Calibration variants (same models and out-of-fold errors, only the scale factor differs):
+  pooled    every training cell, source or target, weighs the same (the main result);
+  target    only the target-chemistry measurements' out-of-fold errors set the scale factor;
+  balanced  source and target cells each carry half of the total weight.
 Usage: python3 -I -u coldstart.py
 """
 import sys
@@ -48,9 +52,16 @@ def fit(src, tgt_lab, cols, seed):
         f = tr.iloc[fi]
         s = pd.concat([per_cell_sample(f[f.is_src], SRC_N), f[~f.is_src]])
         mu, sd = gp_model(s[cols].to_numpy(), s.soh_nom.to_numpy(), seed)(tr.iloc[ci][cols].to_numpy())
-        oof.append(pd.DataFrame({'y': tr.iloc[ci].soh_nom.to_numpy(), 'w': tr.iloc[ci].w.to_numpy(), 'm': mu, 's': sd}))
+        oof.append(pd.DataFrame({'y': tr.iloc[ci].soh_nom.to_numpy(), 'w': tr.iloc[ci].w.to_numpy(), 'm': mu, 's': sd,
+                                 'is_src': tr.iloc[ci].is_src.to_numpy()}))
     oof = pd.concat(oof)
-    k = scale_factor(oof['y'].to_numpy(), oof['m'].to_numpy(), oof['s'].to_numpy(), oof['w'].to_numpy())
+    y, m, sd, w = (oof[c].to_numpy() for c in ['y', 'm', 's', 'w'])
+    is_src = oof['is_src'].to_numpy(bool)
+    k = {'pooled': scale_factor(y, m, sd, w)}
+    if (~is_src).any():
+        k['target'] = scale_factor(y[~is_src], m[~is_src], sd[~is_src], w[~is_src])
+        wb = np.where(is_src, 0.5 * w / w[is_src].sum(), 0.5 * w / w[~is_src].sum())
+        k['balanced'] = scale_factor(y, m, sd, wb)
     s = pd.concat([per_cell_sample(src, SRC_N), tgt_lab])
     return gp_model(s[cols].to_numpy(), s.soh_nom.to_numpy(), seed), k
 
@@ -72,9 +83,16 @@ def main(ok):
                 t0 = time.time()
                 lab = sample_life(d[d.cell_id.isin(pool[:kc])], m, np.random.default_rng(rng.integers(1 << 31))) if kc else d.iloc[:0]
                 lab = lab.assign(is_src=False)
-                pr, kk = fit(src, lab, cols, seed=rep)
+                pr, ks = fit(src, lab, cols, seed=rep)
+                kk = ks['pooled']
                 mu, sd = pr(te[cols].to_numpy())
-                r = metrics(pd.DataFrame({'soh_nom': te.soh_nom.to_numpy(), 'w': te.w.to_numpy(), 'mu': mu, 'sd': sd, 'k': kk}))
+                T = pd.DataFrame({'soh_nom': te.soh_nom.to_numpy(), 'w': te.w.to_numpy(), 'mu': mu, 'sd': sd, 'k': kk})
+                r = metrics(T)
+                for var in ['target', 'balanced']:
+                    if var in ks:
+                        rv = metrics(T.assign(k=ks[var]))
+                        r.update({f'{var}_scale': ks[var], **{f'{var}_{c}': rv[c] for c in
+                                  ['cover90_cal', 'cost_ours_5_20', 'retest_ours_5_20', 'cost_ours_grid_mean']}})
                 rows.append({'target': f'D{tgt}', 'rep': rep, 'cells': kc, 'per_cell': m, 'budget': kc * m,
                              'test_cells': len(test_cells), 'scale': kk, **r})
                 print(f"D{tgt} rep {rep} {kc:>2} x {m:>2}: MAE {r['MAE']:.2f}, cover {r['cover90_cal']:.3f}, "
@@ -84,6 +102,11 @@ def main(ok):
     S = R.groupby(['target', 'budget', 'cells', 'per_cell'])[['MAE', 'cover90_cal', 'cost_ours_5_20', 'retest_ours_5_20', 'cost_ours_grid_mean']]
     print(S.mean().round(3).to_string())
     print(S.std().round(3).to_string())
+    V = R[R.budget > 0].groupby(['target', 'budget', 'cells', 'per_cell'])[
+        ['scale', 'cover90_cal', 'cost_ours_5_20', 'target_scale', 'target_cover90_cal', 'target_cost_ours_5_20',
+         'balanced_scale', 'balanced_cover90_cal', 'balanced_cost_ours_5_20']]
+    print('calibration variants (mean of repeats):')
+    print(V.mean().round(3).to_string())
 
 
 if __name__ == '__main__':
